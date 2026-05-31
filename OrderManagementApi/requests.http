@@ -1,0 +1,54 @@
+@host = https://localhost:65521
+@userToken = 014c5cff-5c50-4ee2-b788-5d6534651dd3
+@adminToken = 04c2e544-350f-4531-be0d-e613a6b36218
+@orderId = 00000000-0000-0000-0000-000000000000
+
+### Info
+# This file contains example requests for the intentionally insecure OrderManagementApi.
+# Start the API first:
+#   dotnet run
+# Note: Your port may differ. Update @host above accordingly.
+
+### Login as regular user (captures {{userToken}})
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password"
+}
+
+### Login as admin (captures {{adminToken}})
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "password"
+}
+
+### Create an order as the current user (captures {{orderId}})
+POST {{host}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{
+  "totalAmount": 99.95,
+  "status": "New"
+}
+
+### Get a specific order by id (INTENTIONALLY INSECURE: no ownership check)
+GET {{host}}/api/orders/{{orderId}}
+Authorization: Bearer {{userToken}}
+
+### Get my orders (filters by current user)
+GET {{host}}/api/orders
+Authorization: Bearer {{userToken}}
+
+### Admin: get all orders (INTENTIONALLY INSECURE: only checks authentication)
+GET {{host}}/api/admin/orders
+Authorization: Bearer {{userToken}}
+
+### Admin: delete an order by id (no extra safety checks)
+DELETE {{host}}/api/admin/orders/{{orderId}}
+Authorization: Bearer {{adminToken}}
