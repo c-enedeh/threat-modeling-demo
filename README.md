@@ -3,14 +3,23 @@
 Demo ASP.NET Core Web API for the course "Demo: Performing Threat Modeling on an API".
 This project is intentionally insecure to surface common threats.
 
+## Prerequisites
+
+- [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
+- Visual Studio 2022 (or any editor with .NET 9 support)
+
 ## How to run
 
 From the project folder:
 
 ```powershell
-cd "ProjectFolderPath"
+cd OrderManagementApi
 dotnet run
 ```
+
+The API will be available at:
+- HTTP:  `http://localhost:65522`
+- HTTPS: `https://localhost:65521`
 
 The app uses an in-memory database and prints two demo tokens on startup. You can also obtain tokens via the login endpoint.
 
@@ -54,31 +63,31 @@ Headers: Authorization: Bearer <token>
 Login as user:
 
 ```bash
-curl -X POST https://localhost:5001/api/auth/login -H "Content-Type: application/json" -d '{"email":"user@example.com","password":"password"}'
+curl -X POST https://localhost:65521/api/auth/login -H "Content-Type: application/json" -d '{"email":"user@example.com","password":"password"}'
 ```
 
 Login as admin:
 
 ```bash
-curl -X POST https://localhost:5001/api/auth/login -H "Content-Type: application/json" -d '{"email":"admin@example.com","password":"password"}'
+curl -X POST https://localhost:65521/api/auth/login -H "Content-Type: application/json" -d '{"email":"admin@example.com","password":"password"}'
 ```
 
 Create order (replace <token>):
 
 ```bash
-curl -X POST https://localhost:5001/api/orders -H "Content-Type: application/json" -H "Authorization: Bearer <token>" -d '{"totalAmount":99.95}'
+curl -X POST https://localhost:65521/api/orders -H "Content-Type: application/json" -H "Authorization: Bearer <token>" -d '{"totalAmount":99.95}'
 ```
 
 Get an order by id (INTENTIONALLY INSECURE):
 
 ```bash
-curl https://localhost:5001/api/orders/<order-id> -H "Authorization: Bearer <token>"
+curl https://localhost:65521/api/orders/<order-id> -H "Authorization: Bearer <token>"
 ```
 
 Get all orders as admin:
 
 ```bash
-curl https://localhost:5001/api/admin/orders -H "Authorization: Bearer <token>"
+curl https://localhost:65521/api/admin/orders -H "Authorization: Bearer <token>"
 ```
 
 
